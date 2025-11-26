@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    x:Class="MyBookList.Views.BookDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Detalles">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Image Source="{Binding Book.Thumbnail}"
+               HeightRequest="250"
+               Aspect="AspectFit" />
+
+            <Label Text="{Binding Book.Title}"
+               FontAttributes="Bold"
+               TextColor="White"
+               FontSize="22" />
+
+            <Button 
+            Text="Agregar a Favoritos"
+            BackgroundColor="Green"
+            TextColor="White"
+            CornerRadius="12"
+            HeightRequest="45"
+            Command="{Binding SaveFavoriteCommand}" />
+
+            <Label Text="{Binding Book.Authors}"
+               TextColor="White"
+               FontSize="16" />
+
+            <Label Text="{Binding Book.Description}"
+                   TextColor="White"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

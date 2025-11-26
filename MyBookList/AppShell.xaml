@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MyBookList.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:MyBookList.Views">
+
+    <TabBar>
+
+        <ShellContent 
+            Title="Buscar"
+            Icon="search.png"
+            ContentTemplate="{DataTemplate views:SearchPage}" />
+
+        <ShellContent 
+            Title="Favoritos"
+            Icon="heart.png"
+            ContentTemplate="{DataTemplate views:FavoritesPage}" />
+
+    </TabBar>
+
+</Shell>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    x:Class="MyBookList.Views.SearchPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="SearchPageRoot"
+    Title="Buscar Libros">
+    <ScrollView>
+    <VerticalStackLayout Padding="20" Spacing="15" >
+
+        <Entry Placeholder="Buscar libro..."
+               Text="{Binding SearchText}" />
+
+        <Button Text="Buscar"
+                Command="{Binding SearchCommand}" />
+
+        <ActivityIndicator 
+            IsRunning="{Binding IsBusy}" 
+            IsVisible="{Binding IsBusy}" />
+
+        <CollectionView ItemsSource="{Binding Results}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnBookSelected">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border 
+                        Stroke="#DDDDDD"
+                        BackgroundColor="DimGray"
+                        StrokeThickness="1"
+                        Padding="10"
+                        Margin="0,5">
+
+                        <Grid 
+                            ColumnDefinitions="100, *"
+                            ColumnSpacing="10">
+
+                            <Image 
+                                Source="{Binding Thumbnail}"
+                                WidthRequest="80"
+                                HeightRequest="120" />
+
+                            <VerticalStackLayout 
+                                Grid.Column="1"
+                                Spacing="5">
+
+                                <Label 
+                                    Text="{Binding Title}"
+                                    TextColor="Black"
+                                    FontAttributes="Bold"
+                                    FontSize="17" />
+
+                                <Label 
+                                    Text="{Binding Authors}"
+                                    TextColor="WhiteSmoke"
+                                    FontSize="13" />
+
+                                <Label 
+                                    Text="{Binding Category}"
+                                    TextColor="Black"
+                                    FontSize="13" />
+
+                                    <Button 
+                                    Text="Guardar en Favoritos"
+                                    FontSize="13"
+                                    BackgroundColor="#512BD4"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    Command="{Binding BindingContext.SaveBookCommand, Source={x:Reference SearchPageRoot}}"
+                                    CommandParameter="{Binding}" />
+
+                                </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
